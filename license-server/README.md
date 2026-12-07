@@ -24,3 +24,13 @@ Reset đổi key và gỡ binding; chỉ admin được thực hiện.
 
 API phía HA: `POST /api/licenses/activate`; xác minh proof installation và nonce,
 trả lease Ed25519 tối đa 72 giờ. Các giá trị secret chỉ dùng server-side.
+
+## Thanh toán mới trên DKore
+
+- Portal cũ vẫn giữ toàn bộ PostgreSQL/D1, license và đơn của người mua cũ.
+- DKore proxy login/register/dashboard/trial qua cookie `dkore_rangdong_session`.
+- `POST /api/integrations/dkore/preflight` kiểm tra email/gói trước khi tạo link PayOS.
+- `POST /api/integrations/dkore/fulfill` xác minh HMAC, tạo order trong DB cũ nếu chưa có rồi cấp license idempotent.
+- Secret `DKORE_FULFILLMENT_SECRET` trên portal phải khớp `FULFILLMENT_SECRET_RANGDONG` trên DKore.
+- Dashboard cũ chuyển nút mua gói sang `https://dkore.vndns.io.vn/rangdong`; trial và lịch sử cũ vẫn dùng dữ liệu hiện tại.
+- Không migrate dữ liệu và không đổi webhook PayOS cũ.

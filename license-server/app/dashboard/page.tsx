@@ -67,11 +67,8 @@ export default function DashboardPage() {
   }
   async function buy(plan:Plan) {
     if(plan.id==="trial"){await api("licenses/trial",{});await refresh();setMessage("Đã nhận key thử. Dùng 24 giờ từ lần kích hoạt đầu tiên trên Home Assistant.");return;}
-    const storageKey=`rd-order:${data!.user.email}:${plan.id}`;
-    let requestId=sessionStorage.getItem(storageKey);
-    if(!requestId){requestId=crypto.randomUUID();sessionStorage.setItem(storageKey,requestId);}
-    const result=await api("orders",{plan_id:plan.id,request_id:requestId});sessionStorage.removeItem(storageKey);
-    const url=checkout(result.order.checkout_url);if(url)window.location.assign(url);else await refresh();
+    const target=process.env.NEXT_PUBLIC_DKORE_RANGDONG_URL||"https://dkore.vndns.io.vn/rangdong";
+    window.location.assign(target);
   }
   return <><div className="page-heading"><h1>Tài khoản & license</h1>{loaded&&<button className="secondary" disabled={busy||refreshing} onClick={()=>void run(()=>refresh())}>{refreshing?"Đang tải…":"Tải lại"}</button>}</div><p role="status" className="notice">{message}</p>{!loaded?<div className="card loading-state" role="status">Đang tải tài khoản…</div>:!data&&loadError?<section className="card"><h2>Chưa kết nối được</h2><p>Dữ liệu chưa tải xong. Hãy bấm Tải lại, không cần tạo tài khoản khác.</p></section>:!data?
     <section className="card"><h2>{mode==="login"?"Đăng nhập":"Tạo tài khoản"}</h2>
@@ -91,7 +88,7 @@ export default function DashboardPage() {
       <section><h2>Chọn gói license</h2><p>Một key cho 1 custom integration và 1 add-on trên cùng Home Assistant.</p>
         <div className="plan-grid">{plans.map(plan=><article className="card" key={plan.id}><h3>{plan.name} · {plan.amount===0?"Miễn phí":`${plan.amount.toLocaleString("vi-VN")}đ`}</h3>
           <p>{plan.id==="trial"?"24 giờ từ lần kích hoạt đầu tiên. Một lần cho mỗi tài khoản và installation; đổi email không cấp thêm lượt trên cùng installation.":plan.id==="monthly"?"30 ngày từ khi thanh toán được xác nhận. Không tự động trừ tiền gia hạn.":"Không có ngày hết hạn."}</p>
-          <button disabled={busy||(plan.id==="trial"&&data.trial_claimed)} onClick={()=>run(()=>buy(plan))}>{plan.id==="trial"?(data.trial_claimed?"Đã nhận dùng thử":"Nhận key dùng thử"):"Tạo đơn & mở QR PayOS"}</button>
+          <button disabled={busy||(plan.id==="trial"&&data.trial_claimed)} onClick={()=>run(()=>buy(plan))}>{plan.id==="trial"?(data.trial_claimed?"Đã nhận dùng thử":"Nhận key dùng thử"):"Mua trên DKore"}</button>
         </article>)}</div>
       </section>
       <section><h2>License của bạn</h2>{!data.licenses.length?<p>Chưa có key. Nhận dùng thử hoặc chọn gói trả phí ở trên.</p>:data.licenses.map(item=><article className="card" key={item.id}>
