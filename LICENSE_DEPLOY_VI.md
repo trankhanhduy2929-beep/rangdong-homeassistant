@@ -1,3 +1,5 @@
+Add-on **Rạng Đông Key Helper** đã tách sang kho riêng: https://github.com/trankhanhduy2929-beep/my_hass_addon_public/tree/main/rangdong_key_helper
+
 # Triển khai License Rạng Đông 0.3.5
 
 ## 1. Những gì đã thay đổi và không thay đổi

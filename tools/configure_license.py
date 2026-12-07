@@ -41,10 +41,7 @@ def main() -> None:
         + common
         + f"VERIFY_PUBLIC_KEY = {json.dumps(public)}\n"
     )
-    (
-        root / "rangdong_key_helper/rootfs/app/rangdong_helper/license_config.py"
-    ).write_text('"""Public license deployment configuration."""\n\n' + common)
-    print("Configured public origin and verification key for both components.")
+    print("Configured public origin and verification key for the custom integration.")
     print(
         "Compatibility mode"
         if args.compatibility

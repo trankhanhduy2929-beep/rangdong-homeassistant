@@ -1,6 +1,6 @@
 # Rạng Đông Smart cho Home Assistant
 
-## Bản 0.3.5: license và đóng gói add-on
+## Rạng Đông Smart: custom integration + add-on riêng
 
 - Add-on bỏ chế độ Android/import APK; chỉ nhập license, đăng nhập và chọn thiết bị.
 - Website Next.js trên Vercel + Cloudflare D1 + PayOS, đăng ký email/mật khẩu
@@ -16,8 +16,9 @@
   Bản custom dùng lease đã ký khi server tạm mất mạng; add-on tạm khóa chức năng
   lấy/xem key cho đến khi xác minh lại được.
 
-Các mục hướng dẫn phiên bản cũ bên dưới được giữ để tham khảo; cách dùng add-on
-hiện tại nằm trong [DOCS.md](rangdong_key_helper/DOCS.md).
+Add-on **Rạng Đông Key Helper** đã tách sang kho riêng:
+https://github.com/trankhanhduy2929-beep/my_hass_addon_public/tree/main/rangdong_key_helper
+Kho này chỉ chứa custom integration **Rạng Đông Smart**.
 
 Tích hợp tùy chỉnh cài qua HACS dành cho thiết bị **Rạng Đông Smart**, hỗ trợ
 điều khiển trực tiếp bằng giao thức Tuya trong mạng LAN và vẫn giữ phương thức
@@ -29,7 +30,7 @@ xác thực QR cũ làm lựa chọn dự phòng.
 
 [Mở kho này trong HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=trankhanhduy2929-beep&repository=rangdong-homeassistant&category=integration)
 
-[Thêm kho này vào kho ứng dụng Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Ftrankhanhduy2929-beep%2Frangdong-homeassistant)
+[Thêm kho add-on Rạng Đông vào Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Ftrankhanhduy2929-beep%2Fmy_hass_addon_public)
 
 ## Tính năng
 
@@ -58,11 +59,11 @@ xác thực QR cũ làm lựa chọn dự phòng.
 
 ## Giới hạn quan trọng
 
-**Đăng nhập cloud không cần Android:** add-on **0.3.5** kết hợp tích hợp
-**0.3.5** có sẵn bộ đăng nhập Rạng Đông và chuyển local key vào
+**Đăng nhập cloud không cần Android:** add-on **0.3.7** kết hợp tích hợp
+**0.3.6** có sẵn bộ đăng nhập Rạng Đông và chuyển local key vào
 Home Assistant. Nghiên cứu đã lấy được key của 9 thiết bị bằng email.
 Không cần điện thoại root hoặc Tuya IoT project. Chưa kiểm thử điều khiển LAN
-trên các thiết bị thật đó. Xem [hướng dẫn cloud](rangdong_key_helper/DOCS.md).
+trên các thiết bị thật đó. Xem hướng dẫn cloud trong kho add-on.
 
 Quét mạng LAN **không thể lấy được** `local_key` của thiết bị. Đây là thông tin
 xác thực riêng cho từng thiết bị và là thành phần bắt buộc của giao thức Tuya
@@ -90,36 +91,21 @@ phải cài riêng từ kho ứng dụng Home Assistant theo phần dưới đâ
 
 ## Cài Rạng Đông Key Helper
 
-Kho GitHub này đồng thời là một kho ứng dụng Home Assistant:
+Add-on nằm trong kho riêng, không còn trong kho custom này:
 
-1. Bấm liên kết **Thêm kho này vào kho ứng dụng Home Assistant** ở đầu trang,
-   hoặc mở **Cài đặt → Ứng dụng (Apps) → Kho ứng dụng (App store) → Kho lưu trữ
-   (Repositories)** rồi thêm:
+1. Thêm kho add-on:
 
    ```text
-   https://github.com/trankhanhduy2929-beep/rangdong-homeassistant
+   https://github.com/trankhanhduy2929-beep/my_hass_addon_public
    ```
 
-2. Cài **Rạng Đông Key Helper** và khởi động ứng dụng thủ công.
-3. Cập nhật tích hợp lên **0.3.5**, khởi động lại Home Assistant trước khi lấy key.
-4. Mở giao diện web helper → mục **Cloud**. Bộ đăng nhập đã có sẵn;
-   **không cần import APK**. Xem [hướng dẫn](rangdong_key_helper/DOCS.md).
-5. Nhập email và mật khẩu tài khoản **Rạng Đông**, rồi bấm đăng nhập lấy key.
-   Không nhập mật khẩu Google; không cần quét QR hay Android.
-6. Quay lại **Thêm tích hợp → Rạng Đông Smart → LAN nội bộ → Key Helper / bridge**
-   và chọn Device ID đã import.
+2. Cài **Rạng Đông Key Helper** phiên bản `0.3.7` hoặc mới hơn và khởi động.
+3. Cài custom **Rạng Đông Smart** qua HACS và restart Home Assistant.
+4. Mở add-on, nhập email/mật khẩu Rạng Đông để lấy local key.
+5. Vào **Thêm tích hợp → Rạng Đông Smart → LAN nội bộ → Key Helper / bridge** để nhận thiết bị.
 
-Mục **Android** là phương án bổ sung, chỉ mục này mới cần root và ADB.
-Cloud chạy thư viện native trong worker Linux riêng. Từ add-on 0.3.4, APK gốc
-đã được đóng gói sẵn và kiểm tra SHA-256 lúc build/trước khi chuẩn bị.
-Tài khoản, mật khẩu và phiên cloud không được lưu vào image, GitHub, options
-hay log. iPhone có thể mở Ingress từ xa qua HTTPS; Home Assistant vẫn phải
-truy cập được mạng LAN của thiết bị để điều khiển local.
-
-Nếu tài khoản yêu cầu captcha, mã xác minh hoặc gặp giới hạn “designated app”,
-hãy đăng nhập trực tiếp bằng ứng dụng Rạng Đông chính thức rồi dùng chức năng
-dò bằng phiên ứng dụng hiện có. Xem
-[hướng dẫn chi tiết của Key Helper](rangdong_key_helper/DOCS.md).
+Add-on dùng Ingress dành cho quản trị viên; không cần root, ADB hoặc import APK.
+Hướng dẫn chi tiết nằm trong README/DOCS của kho add-on.
 
 ## Thiết lập LAN nội bộ
 
@@ -147,7 +133,7 @@ Mỗi thiết bị được tạo thành một mục cấu hình (config entry) 
 
 Ứng dụng chính thức thường không hiển thị local key. Các nguồn được hỗ trợ gồm:
 
-- đăng nhập Rạng Đông bằng email trong **Key Helper 0.3.5**, không cần nhập APK,
+- đăng nhập Rạng Đông bằng email trong **Key Helper 0.3.7**, không cần nhập APK,
   Android hoặc Tuya IoT project;
 - bản dữ liệu thiết bị Tuya/Rạng Đông đã xuất từ nguồn được cấp quyền hoặc một tích hợp local
   hiện có đã chứa key;
@@ -328,14 +314,13 @@ Khởi động lại Home Assistant, sau đó thêm **Rạng Đông Smart** tron
 
 ## Phát triển và kiểm tra
 
-Mã tích hợp cài đặt nằm trong `custom_components/rangdong_smart`. Mã ứng dụng
-Home Assistant nằm trong `rangdong_key_helper`. Các lệnh kiểm tra của dự án:
+Mã tích hợp cài đặt nằm trong `custom_components/rangdong_smart`. Add-on và mã
+bridge nằm trong kho `my_hass_addon_public`/`my_hass_addon_private`. Các lệnh
+kiểm tra custom:
 
 ```sh
-ruff check custom_components/rangdong_smart tests \
-  rangdong_key_helper/rootfs/app/rangdong_helper rangdong_key_helper/tests
-PYTHONPATH=custom_components:rangdong_key_helper/rootfs/app pytest -q
-cd rangdong_key_helper/agent && npm ci && npm run build
+ruff check custom_components/rangdong_smart tests
+PYTHONPATH=custom_components pytest -q
 ```
 
 Kho mã nguồn chủ ý không chứa tài khoản thật, mật khẩu, local key, cloud token
@@ -343,9 +328,8 @@ hoặc bí mật ứng dụng lấy từ APK.
 
 ## Giấy phép
 
-Phần mã do dự án tự phát triển được phát hành theo giấy phép MIT. Image của
-key helper và agent đã biên dịch có chứa các thành phần Frida theo giấy phép từ
-dự án gốc; xem [thông báo thành phần bên thứ ba](rangdong_key_helper/THIRD_PARTY_NOTICES.md)
-và [giấy phép Frida](rangdong_key_helper/LICENSE.frida.txt). Rạng Đông,
+Phần mã do dự án tự phát triển được phát hành theo giấy phép MIT. Add-on
+Rạng Đông Key Helper có thông báo thành phần bên thứ ba và giấy phép Frida trong
+kho add-on. Rạng Đông,
 ThingClips, Tuya và các tên sản phẩm liên quan là nhãn hiệu của chủ sở hữu
 tương ứng.

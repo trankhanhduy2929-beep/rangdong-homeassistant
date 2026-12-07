@@ -51,18 +51,7 @@ def archive(
             if not safe(path):
                 continue
             relative = path.relative_to(prefix).as_posix()
-            if local_addon and relative == "rangdong_key_helper/config.yaml":
-                content = (
-                    "\n".join(
-                        line
-                        for line in path.read_text().splitlines()
-                        if not line.startswith("image:")
-                    )
-                    + "\n"
-                )
-                target.writestr(relative, content)
-            else:
-                target.write(path, relative)
+            target.write(path, relative)
     with zipfile.ZipFile(output) as target:
         if target.testzip():
             raise RuntimeError("Archive integrity failure")
@@ -103,7 +92,6 @@ def main() -> None:
         files = []
         roots = {
             "custom_components",
-            "rangdong_key_helper",
             "license-server",
             "tools",
             "tests",
@@ -117,7 +105,6 @@ def main() -> None:
             "REPORT_LICENSE.md",
             "DEPLOY_STATUS_VI.md",
             "hacs.json",
-            "repository.yaml",
             ".gitignore",
             ".ruff.toml",
         }
@@ -141,15 +128,6 @@ def main() -> None:
             ],
         ),
         archive(
-            f"rangdong-key-helper-local-{version}-{mode}.zip",
-            [
-                path
-                for path in files
-                if path.is_relative_to(ROOT / "rangdong_key_helper")
-            ],
-            local_addon=True,
-        ),
-        archive(
             "rangdong-license-server-1.0.0.zip",
             [path for path in files if path.is_relative_to(ROOT / "license-server")],
             ROOT / "license-server",
@@ -159,8 +137,6 @@ def main() -> None:
     expected = [
         f"rangdong_smart-v{version}-licensed.zip",
         f"rangdong_smart-v{version}-setup.zip",
-        f"rangdong-key-helper-local-{version}-licensed.zip",
-        f"rangdong-key-helper-local-{version}-setup.zip",
         f"rangdong-source-{version}-licensed.zip",
         f"rangdong-source-{version}-setup.zip",
         "rangdong-license-server-1.0.0.zip",

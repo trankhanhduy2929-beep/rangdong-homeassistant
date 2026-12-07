@@ -1,3 +1,5 @@
+Add-on **Rạng Đông Key Helper** đã tách sang kho riêng: https://github.com/trankhanhduy2929-beep/my_hass_addon_public/tree/main/rangdong_key_helper
+
 # Trạng thái triển khai ngày 17/11/2026
 
 ## Đã triển khai
