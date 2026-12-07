@@ -82,7 +82,7 @@ export default function DashboardPage() {
     </section>:<>
       <section className="card"><h2 className="account-email">{data.user.email}</h2><label>Số điện thoại (không bắt buộc)<input type="tel" autoComplete="tel" value={phone} disabled={busy} onChange={event=>{phoneDirty.current=true;setPhone(event.target.value);}} maxLength={20}/></label>
         <div className="account-actions"><button disabled={busy} onClick={()=>run(async()=>{await api("profile",{phone});phoneDirty.current=false;setMessage("Đã lưu.");})}>Lưu thông tin</button>
-        <button disabled={busy} className="secondary" onClick={()=>run(async()=>{await api("auth/logout",{});setData(null);phoneDirty.current=false;setPage(0);setPassword("");})}>Đăng xuất</button>{data.user.admin&&<a href="/admin">Mở trang quản trị</a>}</div>
+        <button disabled={busy} className="secondary" onClick={()=>run(async()=>{await api("auth/logout",{});setData(null);phoneDirty.current=false;setPage(0);setPassword("");})}>Đăng xuất</button>{data.user.admin&&<a href={`${process.env.NEXT_PUBLIC_DKORE_RANGDONG_URL||"https://dkore.vndns.io.vn/rangdong"}/admin`}>Mở trang quản trị</a>}</div>
       </section>
       <PasswordForm busy={busy} onChange={values=>run(async()=>{await api("auth/password",values);setMessage("Đã đổi mật khẩu. Các phiên đăng nhập khác đã được đăng xuất.");})}/>
       <section><h2>Chọn gói license</h2><p>Một key cho 1 custom integration và 1 add-on trên cùng Home Assistant.</p>
