@@ -44,7 +44,7 @@ class AddonLicense:
                 "valid": True,
                 "status": "compatibility",
                 "enforced": False,
-                "buy_url": f"{license_config.SERVER_URL}/dashboard"
+                "buy_url": license_config.PORTAL_URL
                 if license_config.SERVER_URL
                 else "",
             }

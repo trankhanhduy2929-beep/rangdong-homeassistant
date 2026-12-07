@@ -97,9 +97,7 @@ class LicenseManager:
     ) -> dict[str, Any]:
         base = {
             "success": True,
-            "buy_url": f"{license_config.SERVER_URL}/dashboard"
-            if license_config.SERVER_URL
-            else "",
+            "buy_url": license_config.PORTAL_URL if license_config.PORTAL_URL else "",
             "enforced": license_config.ENFORCE,
         }
         if not license_config.ENFORCE:

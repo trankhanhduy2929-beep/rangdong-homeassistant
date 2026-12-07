@@ -1,3 +1,8 @@
+## 0.3.6 - 2026-12-07
+
+- Mở trang tài khoản/thanh toán mới trên DKore từ liên kết mua/gia hạn license.
+- Giữ nguyên API license cũ, dữ liệu D1 và cơ chế lease hiện tại.
+
 # Nhật ký thay đổi
 
 ## 0.3.5 - 2026-11-17
